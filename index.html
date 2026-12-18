@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atharv Bhuskat — Software Developer</title>
+  <meta name="description" content="Atharv Bhuskat — software developer in Ottawa building backends, AI/RAG pipelines, mobile apps and embedded systems." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23141418'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='%2327bdf0' font-family='Arial Black,Arial' font-weight='900'>A</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Gochi+Hand&family=Caveat:wght@500..700&family=Silkscreen:wght@400;700&family=Archivo+Black&display=swap" />
+  <!-- display fonts for the clickable name letters (subset to just the letters we need) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Anton&family=Rubik+Mono+One&family=Unbounded:wght@900&family=Fraunces:ital,wght@1,900&family=Bungee+Shade&family=Monoton&family=Pixelify+Sans:wght@700&family=Syne:wght@800&family=Climate+Crisis&text=ATHRVathrv&display=swap" />
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.23/dist/lenis.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // play the canvas intro once per browser session (add ?intro to the URL to force it)
+    (function () {
+      var d = document.documentElement, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      d.classList.add('js');
+      if (!reduce && (location.search.indexOf('intro') > -1 || !sessionStorage.getItem('introSeen'))) d.classList.add('intro');
+    })();
+  </script>
+</head>
+<body>
+
+<!-- ============================== INTRO (design-canvas loader) ============================== -->
+<div id="intro" aria-hidden="true">
+  <div class="intro-world" id="introWorld"></div>
+  <div class="intro-cursor" id="introCursor">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="#27bdf0" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <span>Atharv</span>
+  </div>
+  <div class="intro-zoom">Zoom <b id="introZoom">21%</b></div>
+  <div class="intro-skip">click anywhere to skip</div>
+</div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav">
+  <a href="#top" class="nav-logo" aria-label="Home">
+    <svg viewBox="0 0 40 40" width="34" height="34"><rect x="2" y="2" width="36" height="36" rx="9" fill="#141418"/><path d="M11 29 L18 11 h4 L29 29 h-4.5 l-1.5-4.2 h-6 L15.5 29 Z M18.3 21.2 h3.4 L20 16 Z" fill="#27bdf0"/></svg>
+  </a>
+  <nav class="nav-links">
+    <a href="#top" class="active"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Home</a>
+    <a href="#about"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 6.9L21 6l-4.2 5.8L22 15l-6.9.3L12 22l-3.1-6.7L2 15l5.2-3.2L3 6l6.6 2.9z"/></svg>About</a>
+    <a href="#work"><svg viewBox="0 0 24 24"><path d="M3 4h18l-3 8 3 8H3l3-8z"/></svg>Projects</a>
+    <a href="#experience"><svg viewBox="0 0 24 24"><path d="M3 3h18v4l-3 5 3 5v4H3v-4l3-5-3-5z"/></svg>Work</a>
+    <a href="#toolbox"><svg viewBox="0 0 24 24"><path d="M3 21v-5h5v-5h5V6h5V2h3v19z"/></svg>Toolbox</a>
+  </nav>
+  <a href="#contact" class="nav-cta"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 21 3.5 12.5A5 5 0 0 1 12 5.6a5 5 0 0 1 8.5 6.9z"/></svg>Contact</a>
+</header>
+
+<div class="ruler" data-ruler></div>
+
+<main id="top">
+
+<!-- ============================== HERO CANVAS ============================== -->
+<section class="hero" id="hero">
+  <div class="clock" id="clock">--:--:--</div>
+
+  <!-- sticky note -->
+  <div class="sticky drag" style="--x:4%;--y:6%;--r:-3deg">
+    <span class="tape"></span>
+    <h4>to-do</h4>
+    <label><input type="checkbox" checked /><span>ship 2,550 tests</span></label>
+    <label><input type="checkbox" checked /><span>coffee, 3rd cup</span></label>
+    <label><input type="checkbox" /><span>build with you</span></label>
+  </div>
+
+  <!-- terminal sticker -->
+  <div class="stk drag stk-term" style="--x:28%;--y:13%;--r:-8deg" title="drag me">
+    <div class="term-bar"><i></i><i></i><i></i></div>
+    <code>$ pytest<br><b>2550 passed</b></code>
+  </div>
+
+  <!-- arduino sticker -->
+  <div class="stk drag stk-board" style="--x:58%;--y:9%;--r:6deg" title="drag me">
+    <svg viewBox="0 0 120 80" width="120"><rect x="2" y="2" width="116" height="76" rx="8" fill="#0d7c86" stroke="#141418" stroke-width="3"/><rect x="40" y="26" width="40" height="28" rx="3" fill="#141418"/><g fill="#f5d33b"><rect x="12" y="8" width="5" height="8"/><rect x="21" y="8" width="5" height="8"/><rect x="30" y="8" width="5" height="8"/><rect x="39" y="8" width="5" height="8"/><rect x="48" y="8" width="5" height="8"/><rect x="57" y="8" width="5" height="8"/><rect x="66" y="8" width="5" height="8"/><rect x="75" y="8" width="5" height="8"/><rect x="84" y="8" width="5" height="8"/><rect x="93" y="8" width="5" height="8"/><rect x="102" y="8" width="5" height="8"/></g><rect x="8" y="50" width="22" height="20" rx="2" fill="#c8c8c8" stroke="#141418" stroke-width="2"/><circle cx="100" cy="60" r="5" fill="#ff5a1f"/><text x="60" y="44" font-family="monospace" font-size="9" fill="#9ff" text-anchor="middle">I2C</text></svg>
+  </div>
+
+  <!-- name in a selection frame -->
+  <div class="frame-wrap">
+    <span class="frame-label">my name is</span>
+    <div class="frame" id="nameFrame">
+      <i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i><i class="h tm"></i><i class="h bm"></i><i class="h ml"></i><i class="h mr"></i>
+      <div class="name" id="name" aria-label="Atharv"></div>
+    </div>
+    <span class="frame-size" id="frameSize">0 × 0</span>
+  </div>
+
+  <!-- bug sticker -->
+  <div class="stk drag stk-bug" style="--x:5%;--y:48%;--r:-6deg" title="drag me">
+    <svg viewBox="0 0 100 100" width="96"><ellipse cx="50" cy="56" rx="26" ry="32" fill="#e3195a" stroke="#141418" stroke-width="4"/><circle cx="50" cy="26" r="14" fill="#141418"/><path d="M50 26v62" stroke="#141418" stroke-width="4"/><circle cx="38" cy="48" r="5" fill="#141418"/><circle cx="62" cy="62" r="5" fill="#141418"/><circle cx="40" cy="72" r="4" fill="#141418"/><path d="M24 44 8 36M24 58H6M26 74 10 84M76 44l16-8M76 58h18M74 74l16 10M44 14 38 4M56 14l6-10" stroke="#141418" stroke-width="4" stroke-linecap="round"/></svg>
+    <span class="hand">0 bugs*<br><small>*that I know of</small></span>
+  </div>
+
+  <div class="stk drag stk-year" style="--x:10%;--y:72%;--r:-8deg">2026</div>
+
+  <!-- ID badge -->
+  <div class="badge-wrap">
+    <div class="lanyard"><span>ATHARV BHUSKAT · ATHARV BHUSKAT · ATHARV BHUSKAT</span></div>
+    <div class="id-card">
+      <div class="id-top"><span><i></i>Ottawa · CA</span><span>2026</span></div>
+      <img src="assets/me.jpg" onerror="this.onerror=null;this.src='assets/avatar.svg'" alt="Atharv Bhuskat" />
+      <div class="id-name">Atharv Bhuskat</div>
+      <div class="id-role">SOFTWARE<br>DEVELOPER</div>
+      <div class="id-loc">Algonquin College · Ottawa, ON</div>
+      <svg class="barcode" id="barcode" viewBox="0 0 190 34" preserveAspectRatio="none"></svg>
+    </div>
+  </div>
+
+  <!-- resume sticker -->
+  <a class="stk resume-stk" href="assets/Atharv_Bhuskat_Resume.pdf" target="_blank" rel="noopener" style="--x:78%;--y:68%;--r:4deg">
+    <span class="clip"></span>
+    <span class="pdf">PDF</span><span class="resume-word">resume</span><span class="dl">↓</span>
+    <span class="hand under">one page, no fluff</span>
+  </a>
+
+  <div class="available">
+    <span class="live-dot"></span> AVAILABLE FOR <mark>BACKEND &amp; AI PROBLEMS</mark>
+  </div>
+
+  <div class="tapes">
+    <span class="tape-label" style="--c:#e3195a;--r:3deg">FASTAPI · PYTHON</span>
+    <span class="tape-label" style="--c:#141418;--r:-2deg">AWS SERVERLESS</span>
+    <span class="tape-label" style="--c:#2f6bff;--r:2deg">REACT NATIVE</span>
+    <span class="tape-label" style="--c:#26b277;--r:-3deg">EMBEDDED C++</span>
+  </div>
+
+  <svg class="hero-curve" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 110 C 400 40, 900 10, 1440 60" /></svg>
+
+  <!-- toolbar -->
+  <div class="toolbar" id="toolbar">
+    <div class="tb-top">
+      <span>Click a letter to restyle it</span>
+      <div class="swatches" id="swatches">
+        <button class="sw on" data-c="" title="cycle styles"></button>
+        <button class="sw" data-c="#e3195a" style="--c:#e3195a"></button>
+        <button class="sw" data-c="#8b5cf6" style="--c:#8b5cf6"></button>
+        <button class="sw" data-c="#26b277" style="--c:#26b277"></button>
+        <button class="sw" data-c="#ff5a1f" style="--c:#ff5a1f"></button>
+        <button class="sw" data-c="#f5c518" style="--c:#f5c518"></button>
+        <button class="sw" data-c="#27bdf0" style="--c:#27bdf0"></button>
+        <button class="sw" data-c="#2f3bd6" style="--c:#2f3bd6"></button>
+      </div>
+    </div>
+    <div class="tb-btns">
+      <button id="tbSticker"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z M15 4v5h5"/></svg>Stickers</button>
+      <button id="tbNote"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Note</button>
+      <button id="tbRemix" class="primary"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="15" r="1.3"/><circle cx="15" cy="9" r="1.3"/><circle cx="9" cy="15" r="1.3"/></svg>Remix</button>
+      <button id="tbTidy"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg>Tidy</button>
+      <button id="tbUndo"><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10h-3"/></svg>Undo</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ABOUT ============================== -->
+<section class="about" id="about">
+  <span class="hand about-hand">about me!</span>
+  <div class="whatsup"><i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i>what's up</div>
+
+  <figure class="polaroid drag" style="--x:3%;--y:44%;--r:-9deg">
+    <img src="assets/me.jpg" onerror="this.onerror=null;this.src='assets/avatar.svg'" alt="Atharv" />
+    <figcaption class="hand">2026</figcaption>
+  </figure>
+  <figure class="polaroid drag pol-code" style="--x:84%;--y:40%;--r:8deg">
+    <div class="pol-screen">
+      <span><b>@app</b>.post(<i>"/scan"</i>)</span>
+      <span><b>async def</b> scan(e: Event):</span>
+      <span>&nbsp;&nbsp;validate_gs1(e.gtin)</span>
+      <span>&nbsp;&nbsp;<b>await</b> log.append(e)</span>
+      <span class="cur">&nbsp;&nbsp;▍</span>
+    </div>
+    <figcaption class="hand">my workspace</figcaption>
+  </figure>
+
+  <h2 class="statement">
+    I'm Atharv <img class="inline-img" src="assets/me.jpg" onerror="this.onerror=null;this.src='assets/avatar.svg'" alt="" />
+    a Software Developer in Ottawa who gets excited
+    <svg class="inline-ico" viewBox="0 0 40 40"><path d="M20 2l5 13 13 5-13 5-5 13-5-13L2 20l13-5z" fill="#f5c518"/></svg>
+    about building systems that keep working when things go wrong
+    <svg class="inline-ico" viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="9" fill="#e3195a"/><path d="M12 21l6 6 11-13" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>.
+  </h2>
+
+  <div class="blocks">
+    <span class="blk" style="--c:#eaa823">Backend APIs</span>
+    <span class="blk ico" style="--c:#eaa823"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+    <span class="blk" style="--c:#26b277">AI &amp; RAG</span>
+    <span class="blk ico" style="--c:#26b277"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg></span>
+    <span class="blk" style="--c:#e3195a">Mobile Apps</span>
+    <span class="blk ico" style="--c:#e3195a"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+    <span class="blk" style="--c:#27bdf0">Embedded &amp; IoT</span>
+    <span class="blk ico" style="--c:#27bdf0"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
+    <span class="blk" style="--c:#8b5cf6">Cloud &amp; DevOps</span>
+  </div>
+</section>
+
+<!-- ============================== SELECTED WORK ============================== -->
+<section class="work-intro" id="work">
+  <div class="wi-left">
+    <span class="hand big-hand">explore my work!</span>
+    <h2 class="mega">Selected<br>work<sup>(06)</sup></h2>
+    <p>From barcode scanners to serverless CRMs to Arduino boards to intrusion detection, I like building things that hold up in the real world. Every project below has a small live demo, so go ahead and tap things.</p>
+    <span class="pick-line">PICK A CARD OR SCROLL</span>
+  </div>
+  <div class="wi-right">
+    <span class="hand pick-one">pick one →</span>
+    <div class="deck" id="deck">
+      <a href="#p1" class="card" style="--c:#27bdf0;--i:0"><b>01</b><span>AisleGraph</span><small>RETAIL · 2026</small></a>
+      <a href="#p2" class="card" style="--c:#e3195a;--i:1"><b>02</b><span>Marketing CRM</span><small>SERVERLESS · AWS</small></a>
+      <a href="#p3" class="card dark" style="--c:#141418;--i:2"><b>03</b><span>DocuMind</span><small>AI · RAG</small><em>AI</em></a>
+      <a href="#p4" class="card" style="--c:#eaa823;--i:3"><b>04</b><span>Code Analyzer</span><small>SAAS · DEVTOOLS</small></a>
+      <a href="#p5" class="card" style="--c:#26b277;--i:4"><b>05</b><span>Sensor System</span><small>EMBEDDED · IOT</small></a>
+      <a href="#p6" class="card" style="--c:#8b5cf6;--i:5"><b>06</b><span>Intrusion Detect</span><small>ML · SECURITY</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PROJECT FOLDERS ============================== -->
+<section class="folders">
+
+  <!-- 01 AISLEGRAPH -->
+  <article class="folder" id="p1" style="--c:#27bdf0;--fg:#141418;--i:0">
+    <div class="tab">01 AISLEGRAPH</div>
+    <div class="folder-body">
+      <div class="bg-word">AISLE ✦ GRAPH</div>
+      <header class="f-head">
+        <div><h3><b>01</b> AisleGraph</h3><p class="f-meta">SEP 2026 – PRESENT · BACKEND + MOBILE</p></div>
+        <div class="pills"><span>FASTAPI</span><span>REACT NATIVE</span></div>
+      </header>
+      <div class="f-stage">
+        <div class="notes-col">
+          <div class="fnote" data-side="l"><span class="nlabel">NOTE 01</span><b>Blocked at entry</b><p>GS1 check digits are validated before a scan ever touches the database.</p></div>
+          <div class="fnote" data-side="l"><span class="nlabel">NOTE 02</span><b>Append-only log</b><p>Every inventory change is an event, so the audit trail is complete.</p></div>
+        </div>
+        <div class="device phone" data-demo>
+          <div class="notch"></div>
+          <div class="app">
+            <div class="app-head"><span class="logo-dot"></span>AisleGraph <small>· scan</small><em id="netState">● online</em></div>
+            <div class="viewfinder"><div class="bars" id="vfBars"></div><div class="scanline"></div><span class="vf-code" id="vfCode">point at a barcode</span></div>
+            <div class="chips" id="scanChips">
+              <button data-code="4006381333931">4006381333931</button>
+              <button data-code="0012345678905">0012345678905</button>
+              <button data-code="4006381333932">4006381333932</button>
+            </div>
+            <div class="scan-result" id="scanOut">waiting for a scan…</div>
+            <ol class="event-log" id="eventLog"></ol>
+            <button class="offline-btn" id="offlineBtn">go offline</button>
+          </div>
+        </div>
+        <div class="notes-col">
+          <div class="fnote" data-side="r"><span class="nlabel">TRY IT</span><b>Pick a barcode</b><p>One of them has a bad check digit. Go offline and scans queue up instead.</p></div>
+          <div class="fnote" data-side="r"><span class="nlabel">TESTED</span><b>2,550 + 209</b><p>pytest and Jest tests running in CI with Docker and Postgres 17.</p></div>
+        </div>
+      </div>
+      <footer class="f-foot">
+        <p>A scan-first retail platform: a FastAPI backend, a 57-screen Expo app with offline event queues, and a cart-camera prototype built on OpenCV.</p>
+        <span class="seal locked"><svg viewBox="0 0 120 120"><defs><path id="c1" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text><textPath href="#c1">IN PROGRESS · CLIENT WORK · IN PROGRESS · </textPath></text></svg><i>🔒</i></span>
+      </footer>
+    </div>
+  </article>
+
+  <!-- 02 MARKETING PLATFORM -->
+  <article class="folder light-text" id="p2" style="--c:#e3195a;--fg:#fff;--i:1">
+    <div class="tab">02 MARKETING CRM</div>
+    <div class="folder-body">
+      <div class="bg-word">POST ✦ LEADS</div>
+      <header class="f-head">
+        <div><h3><b>02</b> Serverless Marketing &amp; CRM Platform</h3><p class="f-meta">JAN 2026 – SEP 2026 · CLIENT PROJECT · FULL-STACK</p></div>
+        <div class="pills"><span>AWS LAMBDA</span><span>BEDROCK</span><span>REACT 19</span></div>
+      </header>
+      <div class="f-stage">
+        <div class="notes-col">
+          <div class="fnote" data-side="l"><span class="nlabel">NOTE 01</span><b>Fully serverless</b><p>Python on Lambda behind API Gateway, with data stored in DynamoDB.</p></div>
+          <div class="fnote" data-side="l"><span class="nlabel">NOTE 02</span><b>Secrets stay server-side</b><p>Lambda relays talk to TikTok and LinkedIn, which gets around CORS and keeps OAuth secrets off the client.</p></div>
+        </div>
+        <div class="device window mkt" data-demo>
+          <div class="win-bar"><i></i><i></i><i></i><span>studio — content review</span>
+            <nav class="mkt-tabs" id="mktTabs"><button class="on" data-t="review">Review</button><button data-t="ai">AI assistant</button></nav>
+          </div>
+          <div class="win-body">
+            <!-- review queue -->
+            <div class="mkt-pane" data-pane="review">
+              <div class="post-card" id="postCard">
+                <div class="post-top"><span class="post-av">AG</span><div><b id="postTitle">Spring launch teaser</b><small id="postType">VIDEO · 0:24</small></div><span class="post-status" id="postStatus">PENDING REVIEW</span></div>
+                <p class="post-body" id="postBody">Scan-first checkout is here. No more lost inventory, ever. 🚀</p>
+                <div class="nets" id="nets">
+                  <button class="net on" data-n="fb" title="Facebook">f</button>
+                  <button class="net on" data-n="ig" title="Instagram">◎</button>
+                  <button class="net" data-n="yt" title="YouTube">▶</button>
+                  <button class="net on" data-n="li" title="LinkedIn">in</button>
+                  <button class="net on" data-n="tt" title="TikTok">♪</button>
+                </div>
+              </div>
+              <div class="mkt-actions">
+                <button class="act ok-btn" data-a="approve">✓ Approve &amp; publish</button>
+                <button class="act" data-a="schedule">⏱ Schedule</button>
+                <button class="act bad-btn" data-a="reject">✕ Reject</button>
+              </div>
+              <ol class="pub-log" id="pubLog"><li class="muted-li">pick networks, then approve ↑</li></ol>
+            </div>
+            <!-- AI assistant -->
+            <div class="mkt-pane" data-pane="ai" hidden>
+              <div class="chat" id="chat">
+                <div class="msg bot">Hi! I'm the content assistant (Bedrock · Nova Lite). Want a caption?</div>
+              </div>
+              <div class="chips" id="aiChips">
+                <button data-p="0">Write a LinkedIn caption</button>
+                <button data-p="1">Make it shorter</button>
+                <button data-p="2">Best time to post?</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes-col">
+          <div class="fnote" data-side="r"><span class="nlabel">TRY IT</span><b>Approve a post</b><p>Toggle the networks, approve it, and watch each Lambda publish. TikTok and LinkedIn handle OAuth and chunked uploads.</p></div>
+          <div class="fnote" data-side="r"><span class="nlabel">AI + EMAIL</span><b>Bedrock &amp; SES</b><p>A multi-turn assistant built on the Converse API, plus HTML campaign emails sent through SES.</p></div>
+        </div>
+      </div>
+      <footer class="f-foot">
+        <p>One React + TypeScript app for publishing to five social networks, a Gmail-style inbox, lead management (CRM), an email campaign builder and an AI chat assistant, all running on AWS serverless.</p>
+        <span class="seal locked"><svg viewBox="0 0 120 120"><defs><path id="c2" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text><textPath href="#c2">CLIENT WORK · PRIVATE REPO · </textPath></text></svg><i>🔒</i></span>
+      </footer>
+    </div>
+  </article>
+
+  <!-- 03 DOCUMIND -->
+  <article class="folder light-text is-dark" id="p3" style="--c:#141418;--fg:#fff;--i:2">
+    <div class="tab">03 DOCUMIND</div>
+    <div class="folder-body">
+      <div class="bg-word">RAG ✦ PDF</div>
+      <header class="f-head">
+        <div><h3><b>03</b> DocuMind</h3><p class="f-meta">AI · RAG · SIDE PROJECT</p></div>
+        <div class="pills"><span>LANGCHAIN</span><span>FAISS</span></div>
+      </header>
+      <div class="f-stage">
+        <div class="notes-col">
+          <div class="fnote" data-side="l"><span class="nlabel">NOTE 01</span><b>Source-cited</b><p>Every answer points back to the page it came from.</p></div>
+          <div class="fnote" data-side="l"><span class="nlabel">NOTE 02</span><b>Vector search</b><p>PDFs are parsed, chunked, embedded and ranked with FAISS.</p></div>
+        </div>
+        <div class="device window" data-demo>
+          <div class="win-bar"><i></i><i></i><i></i><span>documind — lease_agreement.pdf</span></div>
+          <div class="win-body">
+            <div class="chips" id="ragChips">
+              <button data-q="0">When is rent due?</button>
+              <button data-q="1">Are pets allowed?</button>
+              <button data-q="2">Can I end the lease early?</button>
+            </div>
+            <div class="rag-chunks" id="ragChunks"></div>
+            <div class="rag-answer" id="ragAnswer">Ask the PDF something ↑</div>
+          </div>
+        </div>
+        <div class="notes-col">
+          <div class="fnote" data-side="r"><span class="nlabel">TRY IT</span><b>Ask a question</b><p>Watch the retrieval happen, then the answer streams in.</p></div>
+          <div class="fnote" data-side="r"><span class="nlabel">STACK</span><b>Streaming FastAPI</b><p>Tokens are streamed back to the client as they're generated.</p></div>
+        </div>
+      </div>
+      <footer class="f-foot">
+        <p>An AI PDF Q&amp;A tool built with LangChain, OpenAI and RAG that gives source-cited answers through a streaming FastAPI backend.</p>
+        <span class="seal locked"><svg viewBox="0 0 120 120"><defs><path id="c3" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text><textPath href="#c3">LINK COMING SOON · LINK COMING SOON · </textPath></text></svg><i>🔒</i></span>
+      </footer>
+    </div>
+  </article>
+
+  <!-- 04 CODE ANALYZER -->
+  <article class="folder is-amber" id="p4" style="--c:#eaa823;--fg:#141418;--i:3">
+    <div class="tab">04 CODE ANALYZER</div>
+    <div class="folder-body">
+      <div class="bg-word">LINT ✦ 100</div>
+      <header class="f-head">
+        <div><h3><b>04</b> Code Quality Analyzer</h3><p class="f-meta">FULL-STACK SAAS · DEV TOOLS</p></div>
+        <div class="pills"><span class="star">★ 100+ RULES</span><span>TYPESCRIPT</span><span>DOCKER</span></div>
+      </header>
+      <div class="f-stage">
+        <div class="notes-col">
+          <div class="fnote" data-side="l"><span class="nlabel">TRY IT</span><b>Pick a snippet</b><p>The engine scores it from 0 to 100 and lists what it found.</p></div>
+          <div class="fnote" data-side="l"><span class="nlabel">NOTE 01</span><b>Monaco editor</b><p>The same editor as VS Code, running in the browser.</p></div>
+        </div>
+        <div class="device window" data-demo>
+          <div class="win-bar"><i></i><i></i><i></i><span>analyzer — review</span></div>
+          <div class="win-body">
+            <div class="chips" id="lintChips"><button data-s="0">messy.js</button><button data-s="1">okay.ts</button><button data-s="2">clean.ts</button></div>
+            <div class="lint-grid">
+              <pre class="code" id="lintCode">// pick a snippet above</pre>
+              <div class="gauge-wrap">
+                <svg viewBox="0 0 120 70" class="gauge"><path d="M10 60 A50 50 0 0 1 110 60" class="g-track"/><path d="M10 60 A50 50 0 0 1 110 60" class="g-fill" id="gaugeFill"/></svg>
+                <div class="gauge-num" id="gaugeNum">--</div>
+                <ul class="issues" id="lintIssues"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="notes-col">
+          <div class="fnote" data-side="r"><span class="nlabel">NOTE 02</span><b>15 REST endpoints</b><p>Auth with JWT and bcrypt. Reviews are saved per user.</p></div>
+          <div class="fnote" data-side="r"><span class="nlabel">SHIPPED</span><b>Vercel · Render · Neon</b><p>Dockerised and deployed across three platforms.</p></div>
+        </div>
+      </div>
+      <footer class="f-foot">
+        <p>A full-stack code quality SaaS: paste JS or TS and an ESLint-based engine checks it against 100+ rules and scores it from 0 to 100.</p>
+        <a class="seal" href="https://github.com/AtharvBhuskat/Code-Review---Saas" target="_blank" rel="noopener"><svg viewBox="0 0 120 120"><defs><path id="c4" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text><textPath href="#c4">VIEW ON GITHUB · VIEW ON GITHUB · </textPath></text></svg><i>↗</i></a>
+      </footer>
+    </div>
+  </article>
+
+  <!-- 05 SENSOR SYSTEM -->
+  <article class="folder" id="p5" style="--c:#26b277;--fg:#141418;--i:4">
+    <div class="tab">05 SENSORS</div>
+    <div class="folder-body">
+      <div class="bg-word">I2C ✦ IOT</div>
+      <header class="f-head">
+        <div><h3><b>05</b> Multi-Sensor Control System</h3><p class="f-meta">EMBEDDED · IOT · C++</p></div>
+        <div class="pills"><span>ARDUINO</span><span>NODE-RED</span></div>
+      </header>
+      <div class="f-stage">
+        <div class="notes-col">
+          <div class="fnote" data-side="l"><span class="nlabel">NOTE 01</span><b>Two boards, one bus</b><p>Two Arduino Megas talk over I2C: one senses, the other acts.</p></div>
+          <div class="fnote" data-side="l"><span class="nlabel">NOTE 02</span><b>Safety first</b><p>Interrupt-driven control with an automatic shutoff.</p></div>
+        </div>
+        <div class="device window dash" data-demo>
+          <div class="win-bar"><i></i><i></i><i></i><span>node-red · room dashboard</span></div>
+          <div class="win-body iot-grid">
+            <div class="iot-controls">
+              <label>temperature <b id="tVal">24°C</b><input type="range" id="tSlider" min="15" max="45" value="24" /></label>
+              <button class="mini-btn" id="motionBtn">trigger motion (PIR)</button>
+              <div class="iot-readouts">
+                <div><span>fan</span><b id="fanState">OFF</b></div>
+                <div><span>motion</span><b id="motionState">none</b></div>
+                <div><span>safety</span><b id="safeState">ok</b></div>
+              </div>
+            </div>
+            <div class="fan-wrap">
+              <svg viewBox="0 0 100 100" class="fan" id="fan"><circle cx="50" cy="50" r="46" class="fan-ring"/><g class="fan-blades"><path d="M50 50 C 40 20, 60 12, 58 38 Z"/><path d="M50 50 C 40 20, 60 12, 58 38 Z" transform="rotate(120 50 50)"/><path d="M50 50 C 40 20, 60 12, 58 38 Z" transform="rotate(240 50 50)"/></g><circle cx="50" cy="50" r="6" class="fan-hub"/></svg>
+              <canvas id="spark" width="260" height="60"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="notes-col">
+          <div class="fnote" data-side="r"><span class="nlabel">TRY IT</span><b>Drag the temperature</b><p>The fan kicks in at 28°C. Push it to 40°C and the safety trips.</p></div>
+          <div class="fnote" data-side="r"><span class="nlabel">SENSORS</span><b>PIR · DHT11 · sonar · light</b><p>Live telemetry is streamed to a Node-RED dashboard.</p></div>
+        </div>
+      </div>
+      <footer class="f-foot">
+        <p>A smart room climate controller: it reads temperature, humidity, motion, light and distance, runs a fan automatically, and shows live data.</p>
+        <a class="seal" href="https://github.com/AtharvBhuskat/Multi-Sensor-Monitoring-Control-System" target="_blank" rel="noopener"><svg viewBox="0 0 120 120"><defs><path id="c5" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text><textPath href="#c5">VIEW ON GITHUB · VIEW ON GITHUB · </textPath></text></svg><i>↗</i></a>
+      </footer>
+    </div>
+  </article>
+
+  <!-- 06 INTRUSION DETECTION -->
+  <article class="folder light-text" id="p6" style="--c:#8b5cf6;--fg:#fff;--i:5">
+    <div class="tab">06 INTRUSION</div>
+    <div class="folder-body">
+      <div class="bg-word">THREAT ✦ SCAN</div>
+      <header class="f-head">
+        <div><h3><b>06</b> Network Intrusion Detection</h3><p class="f-meta">MACHINE LEARNING · SECURITY</p></div>
+        <div class="pills"><span>SCIKIT-LEARN</span><span>STREAMLIT</span></div>
+      </header>
+      <div class="f-stage">
+        <div class="notes-col">
+          <div class="fnote" data-side="l"><span class="nlabel">NOTE 01</span><b>Two models</b><p>Isolation Forest finds anomalies and Logistic Regression classifies them.</p></div>
+          <div class="fnote" data-side="l"><span class="nlabel">DATA</span><b>KDD Cup 1999</b><p>Trained on the classic network-intrusion benchmark.</p></div>
+        </div>
+        <div class="device window term" data-demo>
+          <div class="win-bar"><i></i><i></i><i></i><span>ids — live traffic</span><em id="idsCount">0/48</em></div>
+          <div class="win-body">
+            <div class="ids-grid" id="idsGrid"></div>
+            <div class="ids-row"><button class="mini-btn" id="idsBtn">run scan</button><span id="idsReport">ready.</span></div>
+          </div>
+        </div>
+        <div class="notes-col">
+          <div class="fnote" data-side="r"><span class="nlabel">TRY IT</span><b>Run a scan</b><p>Suspicious connections light up and a report is written for them.</p></div>
+          <div class="fnote" data-side="r"><span class="nlabel">OUTPUT</span><b>Auto incident reports</b><p>Each flag comes with a readable summary, not just a number.</p></div>
+        </div>
+      </div>
+      <footer class="f-foot">
+        <p>ML-based intrusion detection with automatically generated incident reports, built with Streamlit, Isolation Forest and Logistic Regression.</p>
+        <a class="seal" href="https://github.com/AtharvBhuskat/Network_Intrusion_Project" target="_blank" rel="noopener"><svg viewBox="0 0 120 120"><defs><path id="c6" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text><textPath href="#c6">VIEW ON GITHUB · VIEW ON GITHUB · </textPath></text></svg><i>↗</i></a>
+      </footer>
+    </div>
+  </article>
+
+</section>
+
+<section class="deck-end">
+  <h2 class="mega-2">That's the deck.<br>There's more on GitHub.</h2>
+  <a class="outline-btn" href="https://github.com/AtharvBhuskat?tab=repositories" target="_blank" rel="noopener">SEE ALL PROJECTS ↗</a>
+</section>
+
+<!-- ============================== EXPERIENCE ============================== -->
+<section class="exp" id="experience">
+  <span class="hand big-hand">where I've been</span>
+  <h2 class="mega">Experience</h2>
+
+  <div class="job" style="--c:#27bdf0">
+    <div class="job-l"><span class="job-n">01</span><div><h3>AisleGraph</h3><p class="f-meta">SOFTWARE DEVELOPER · FREELANCE</p><span class="job-date">SEP 2026 — PRESENT</span></div></div>
+    <ul>
+      <li>Built a scan-first retail platform in <b>FastAPI, Pydantic v2 and SQLAlchemy 2</b>, with GS1 barcode validation and an append-only event log that keeps a full audit trail.</li>
+      <li>Shipped a <b>57-screen Expo / React Native</b> app with offline event queues, so staff in every role can scan without a connection and sync with no data loss.</li>
+      <li>Prototyped an on-device cart camera sensor (<b>VisionCamera + OpenCV</b>) that delivers shelf-zone evidence clips through a durable outbox.</li>
+      <li>Maintain <b>2,550 pytest and 209 Jest</b> tests in CI with Docker, PostgreSQL 17 and GitHub Actions.</li>
+    </ul>
+  </div>
+  <div class="job" style="--c:#e3195a">
+    <div class="job-l"><span class="job-n">02</span><div><h3>Private Consulting Client</h3><p class="f-meta">SOFTWARE DEVELOPER · CLIENT PROJECT</p><span class="job-date">JAN 2026 — SEP 2026</span></div></div>
+    <ul>
+      <li>Built a <b>RAG pipeline</b> that grounds platform responses in retrieved documents, so semantic search answers come with sources.</li>
+      <li>Designed cloud-native <b>REST and WebSocket</b> microservices with FastAPI, secured with JWT and API key management.</li>
+      <li>Built a <b>serverless marketing automation &amp; CRM platform</b> (React 19 + AWS Lambda, DynamoDB, Bedrock, SES) that publishes to five social networks. See project 02.</li>
+      <li>Moved ingestion, marketing and notification jobs to event-driven processing on <b>AWS SQS</b>.</li>
+      <li>Automated publishing and lead tracking across the <b>LinkedIn, Meta Graph and HubSpot</b> APIs.</li>
+    </ul>
+  </div>
+  <div class="job" style="--c:#eaa823">
+    <div class="job-l"><span class="job-n">03</span><div><h3>Algonquin College</h3><p class="f-meta">COMPUTER ENGINEERING TECHNOLOGY</p><span class="job-date">OTTAWA, ON</span></div></div>
+    <ul class="courses">
+      <li>OOP (Java)</li><li>Data Structures &amp; Algorithms</li><li>Network Programming</li><li>Operating Systems (Linux)</li><li>Embedded Systems</li><li>Real-Time Systems (QNX)</li><li>DBMS</li><li>Web Programming</li><li>C / C++</li><li>.NET (C#)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== TOOLBOX ============================== -->
+<section class="toolbox" id="toolbox">
+  <span class="hand big-hand">my toolbox</span>
+  <h2 class="mega">Stuff I reach for</h2>
+  <div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+  <div class="tool-grid">
+    <div class="tool-card" style="--c:#27bdf0;--r:-1.5deg"><h4>Languages</h4><p>Python · TypeScript · JavaScript · Java · C · C++ · C#/.NET · SQL · HTML/CSS</p></div>
+    <div class="tool-card" style="--c:#e3195a;--r:1deg"><h4>Backend &amp; Frontend</h4><p>FastAPI · Pydantic · SQLAlchemy · NestJS · Node.js · REST · WebSocket · Microservices · JWT · OAuth/OIDC · React · React Native · Expo · Next.js · Vite · Tailwind</p></div>
+    <div class="tool-card" style="--c:#26b277;--r:1.5deg"><h4>AI / ML &amp; Vision</h4><p>PyTorch · Hugging Face · OpenCV · ONNX Runtime · scikit-learn · YOLOX · SAM2 · Multi-Object Tracking · Camera Calibration · OpenAI · LangChain · LangGraph · RAG · FAISS</p></div>
+    <div class="tool-card" style="--c:#eaa823;--r:-1deg"><h4>Cloud, Data &amp; DevOps</h4><p>AWS (Lambda, API Gateway, DynamoDB, Bedrock, Amplify, ECS, S3, EC2, RDS, Cognito, SES, SQS, CloudWatch) · PostgreSQL · SQLite · Docker · GitHub Actions · CI/CD · Linux · QNX RTOS · IBM z/OS · pytest · Jest · JUnit · Selenium · Arduino · I2C · Node-RED</p></div>
+  </div>
+</section>
+
+<!-- ============================== LET'S TALK ============================== -->
+<section class="talk" id="contact">
+  <div class="mascot" id="mascot">
+    <svg viewBox="0 0 320 320"><path id="blobPath" fill="#27bdf0" stroke="#141418" stroke-width="4"/>
+      <g id="eyes"><ellipse cx="135" cy="140" rx="16" ry="26" fill="#fff" stroke="#141418" stroke-width="3"/><ellipse cx="185" cy="140" rx="16" ry="26" fill="#fff" stroke="#141418" stroke-width="3"/><circle class="pupil" cx="135" cy="146" r="9" fill="#141418"/><circle class="pupil" cx="185" cy="146" r="9" fill="#141418"/></g>
+      <path d="M140 200 q20 16 40 0" stroke="#141418" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="talk-text">
+    <h2 class="pixel">LET'S TALK</h2>
+    <p>I do my best work on problems where reliability matters: APIs that can't drop data, apps that work offline, and AI that has to show its sources. If that sounds like your team, I'd love to hear from you.</p>
+  </div>
+</section>
+
+<section class="contact-panel">
+  <div class="comment">
+    <span class="c-title">Comment</span>
+    <div class="c-row">
+      <img src="assets/me.jpg" onerror="this.onerror=null;this.src='assets/avatar.svg'" alt="" />
+      <div><b>Atharv</b><p>Open to software developer roles, freelance projects, and good conversations about hard engineering problems.</p><a href="mailto:atharv.softwareengineer@gmail.com" class="reply">Reply</a></div>
+    </div>
+  </div>
+  <div class="stripes">
+    <a href="mailto:atharv.softwareengineer@gmail.com" class="contact-btn">
+      <span class="dia"><i>»</i></span><span class="pixel">CONTACT</span><span class="dia"><i>»</i></span>
+    </a>
+    <div class="contact-links">
+      <button id="copyEmail">atharv.softwareengineer@gmail.com <small>copy</small></button>
+      <a href="https://www.linkedin.com/in/atharvbhuskat" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/AtharvBhuskat" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="assets/Atharv_Bhuskat_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="ruler" data-ruler></div>
+  <div class="foot-row"><span>© <span id="year"></span> Atharv Bhuskat</span><span>Made in Ottawa, ON</span><a href="#top">back to top ↑</a></div>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
+<script src="script.js"></script>
+
+<!-- ============================== MINI-ATHARV (interactive character) ============================== -->
+<div class="buddy" id="buddy">
+  <div class="bd-bubble" id="bdBubble" role="dialog" aria-label="mini-Atharv says">
+    <button class="bd-close" id="bdClose" aria-label="Hide speech bubble">×</button>
+    <div class="bd-name">mini-Atharv <span>● online</span></div>
+    <p class="bd-text" id="bdText" aria-live="polite"></p>
+    <div class="bd-links" id="bdLinks"></div>
+    <button class="bd-ask" id="bdAsk">ask me something →</button>
+    <div class="bd-chips" id="bdChips"></div>
+  </div>
+  <button class="bd-char" id="bdChar" aria-label="Talk to mini-Atharv">
+    <svg viewBox="0 0 120 172" class="bd-svg">
+      <ellipse class="bd-shadow" cx="60" cy="167" rx="30" ry="4"/>
+      <g class="bd-body">
+        <rect x="45" y="140" width="12" height="22" rx="3" fill="#26262c"/>
+        <rect x="63" y="140" width="12" height="22" rx="3" fill="#26262c"/>
+        <rect x="40" y="158" width="19" height="8" rx="4" fill="#f4f4f4" stroke="#141418" stroke-width="1.5"/>
+        <rect x="61" y="158" width="19" height="8" rx="4" fill="#f4f4f4" stroke="#141418" stroke-width="1.5"/>
+        <path d="M38 104 Q30 118 31 135" stroke="#4a4a52" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <circle cx="31" cy="138" r="5" fill="#c08562"/>
+        <path d="M34 146 Q32 112 40 102 Q48 95 60 95 Q72 95 80 102 Q88 112 86 146 Z" fill="#4a4a52"/>
+        <path d="M52 96 Q60 100 68 96 L64 146 L56 146 Z" fill="#141418"/>
+        <path d="M52 96 L49 113 L56 122 M68 96 L71 113 L64 122" stroke="#34343b" stroke-width="2" fill="none" stroke-linejoin="round"/>
+        <path d="M74 126 h8" stroke="#34343b" stroke-width="2" stroke-linecap="round"/>
+        <g class="bd-arm">
+          <path d="M82 104 Q90 118 89 135" stroke="#4a4a52" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <circle cx="89" cy="138" r="5" fill="#c08562"/>
+        </g>
+        <rect x="54" y="82" width="12" height="16" rx="3" fill="#a86c4b"/>
+        <g class="bd-head">
+          <ellipse cx="34" cy="57" rx="5" ry="7" fill="#b37554"/>
+          <ellipse cx="86" cy="57" rx="5" ry="7" fill="#b37554"/>
+          <ellipse cx="60" cy="56" rx="26" ry="30" fill="#c08562"/>
+          <path d="M34 58 Q35 86 60 90 Q85 86 86 58 Q83 70 76 74 Q68 79 60 79 Q52 79 44 74 Q37 70 34 58 Z" fill="#1a1512"/>
+          <path class="bd-mouth" d="M54 77 Q60 81 66 77" stroke="#f3c7b0" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <ellipse class="bd-mouth-open" cx="60" cy="78" rx="4" ry="3" fill="#5a2a1c"/>
+          <path d="M49 73 Q60 68 71 73 Q65 75 60 73 Q55 75 49 73 Z" fill="#1a1512"/>
+          <g class="bd-eyes">
+            <circle class="bd-pupil" cx="48" cy="56" r="2.8" fill="#1b1b1b"/>
+            <circle class="bd-pupil" cx="72" cy="56" r="2.8" fill="#1b1b1b"/>
+          </g>
+          <path d="M41 47 Q48 43 55 46 M65 46 Q72 43 79 47" stroke="#1a1512" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <g fill="rgba(255,255,255,.22)" stroke="#dcdce4" stroke-width="2">
+            <rect x="38" y="49" width="20" height="14" rx="4"/>
+            <rect x="62" y="49" width="20" height="14" rx="4"/>
+          </g>
+          <path d="M58 54 Q60 52 62 54 M38 54 L33 53 M82 54 L87 53" stroke="#dcdce4" stroke-width="2" fill="none"/>
+          <g class="bd-hair" fill="#1a1512">
+            <circle cx="36" cy="44" r="8"/><circle cx="40" cy="34" r="10"/><circle cx="49" cy="27" r="11"/>
+            <circle cx="60" cy="24" r="12"/><circle cx="71" cy="27" r="11"/><circle cx="80" cy="34" r="10"/>
+            <circle cx="84" cy="44" r="8"/><circle cx="45" cy="36" r="8"/><circle cx="60" cy="33" r="9"/><circle cx="74" cy="37" r="8"/>
+          </g>
+          <g fill="#2f2620"><circle cx="47" cy="24" r="2.5"/><circle cx="63" cy="20" r="2.5"/><circle cx="76" cy="29" r="2.2"/><circle cx="39" cy="35" r="2.2"/></g>
+        </g>
+      </g>
+    </svg>
+  </button>
+  <span class="bd-dot" id="bdDot">!</span>
+</div>
+
+<script src="animations.js"></script>
+<script src="character.js"></script>
+</body>
+</html>

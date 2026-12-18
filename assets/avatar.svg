@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#27bdf0"/>
+  <g fill="#1fa6d6"><circle cx="40" cy="40" r="10"/><circle cx="120" cy="40" r="10"/><circle cx="200" cy="40" r="10"/><circle cx="280" cy="40" r="10"/><circle cx="360" cy="40" r="10"/><circle cx="40" cy="360" r="10"/><circle cx="120" cy="360" r="10"/><circle cx="200" cy="360" r="10"/><circle cx="280" cy="360" r="10"/><circle cx="360" cy="360" r="10"/></g>
+  <circle cx="200" cy="210" r="120" fill="#f5c518" stroke="#141418" stroke-width="8"/>
+  <text x="200" y="258" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="130" fill="#141418" letter-spacing="-6">AB</text>
+  <path d="M300 92 l10 26 26 10 -26 10 -10 26 -10 -26 -26 -10 26 -10z" fill="#e3195a" stroke="#141418" stroke-width="5" stroke-linejoin="round"/>
+</svg>
